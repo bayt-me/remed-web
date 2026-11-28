@@ -137,7 +137,7 @@ function WeekDot({ day }) {
 
 function PhoneStatusBar() {
   return (
-    <div className="relative flex h-11 items-center justify-between px-5 pt-1 text-[#0F172A]">
+    <div className="relative flex h-10 items-center justify-between px-5 pt-1 text-[#0F172A]">
       <span className="text-xs font-bold">9:41</span>
       <span className="absolute left-1/2 top-1.5 h-[26px] w-[110px] -translate-x-1/2 rounded-full bg-[#0B1418]" />
       <span className="flex items-center gap-1" aria-hidden="true">
@@ -161,16 +161,16 @@ function PhoneStatusBar() {
 export default function PhonePreview() {
   return (
     <div
-      className="relative mx-auto w-[375px] max-w-full"
+      className="relative mx-auto w-full max-w-[340px] sm:w-[360px] sm:max-w-full lg:[zoom:0.74] xl:[zoom:0.8] 2xl:[zoom:0.82]"
       role="img"
       aria-label="Preview of the REMED Android app showing 7-day adherence, the next dose, and today's medication list."
     >
-      <div className="relative rounded-[50px] bg-[#0B1418] p-[12px] shadow-phone ring-1 ring-black/25">
+      <div className="relative rounded-[50px] bg-[#0B1418] p-[10px] shadow-phone ring-1 ring-black/25">
         <div className="relative overflow-hidden rounded-[38px] bg-[#F7F9FB]">
           <div aria-hidden="true">
             <PhoneStatusBar />
 
-            <div className="px-4 pb-2">
+            <div className="px-3.5 pb-1">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <LogoMark className="h-10 w-10" />
@@ -188,7 +188,7 @@ export default function PhonePreview() {
                 </span>
               </div>
 
-              <div className="relative mt-4 overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#004A69_0%,#00668B_52%,#0883A6_100%)] p-4 text-white shadow-[0_8px_20px_-8px_rgba(0,53,73,0.55)]">
+              <div className="relative mt-3 overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#004A69_0%,#00668B_52%,#0883A6_100%)] p-3 text-white shadow-[0_8px_20px_-8px_rgba(0,53,73,0.55)]">
                 <div
                   className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10"
                   aria-hidden="true"
@@ -199,13 +199,13 @@ export default function PhonePreview() {
                 />
 
                 <div className="relative flex items-center gap-3">
-                  <AppAdherenceRing />
+                  <AppAdherenceRing size={88} />
                   <div className="min-w-0 flex-1">
                     <p className="text-base font-bold">7-Day Adherence</p>
                     <p className="mt-1 text-xs text-white/80">
                       13 of 14 doses taken
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       <span className="glass-badge px-2 py-1 text-[11px]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#6EE7B7]" />
                         14d streak
@@ -218,7 +218,7 @@ export default function PhonePreview() {
                   </div>
                 </div>
 
-                <div className="relative my-4 h-px bg-white/15" />
+                <div className="relative my-3 h-px bg-white/15" />
 
                 <div className="relative flex items-center justify-between px-1">
                   {week.map((day, index) => (
@@ -227,7 +227,7 @@ export default function PhonePreview() {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center gap-3 rounded-[15px] border border-[#D8F0FA] bg-[#EAF7FC] p-4">
+              <div className="mt-3 flex items-center gap-3 rounded-[15px] border border-[#D8F0FA] bg-[#EAF7FC] p-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#00668B] text-white">
                   <BellIcon className="h-5 w-5" />
                 </span>
@@ -245,21 +245,21 @@ export default function PhonePreview() {
                 </span>
               </div>
 
-              <div className="mt-4 flex items-center justify-between">
+              <div className="mt-3 flex items-center justify-between">
                 <p className="text-base font-extrabold text-[#0F172A]">
                   Today&apos;s Doses
                 </p>
                 <p className="text-xs font-bold text-[#00668B]">2/4 done</p>
               </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EEF3F7]">
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#EEF3F7]">
                 <div className="h-full w-1/2 rounded-full bg-[linear-gradient(90deg,#00668B,#15803D)]" />
               </div>
 
-              <div className="mt-3 space-y-2">
+              <div className="mt-2 space-y-1.5">
                 {doses.map((item) => (
                   <div
                     key={item.name}
-                    className="flex items-center gap-3 rounded-[13px] border border-[#E2E8F0] bg-white p-3"
+                    className="flex items-center gap-3 rounded-[13px] border border-[#E2E8F0] bg-white px-3 py-1.5"
                   >
                     <span
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] ${item.tone}`}
@@ -288,14 +288,14 @@ export default function PhonePreview() {
               </div>
             </div>
 
-            <div className="mt-4 border-t border-[#E2E8F0] bg-white px-4 py-3">
+            <div className="mt-3 border-t border-[#E2E8F0] bg-white px-4 py-2">
               <div className="flex items-center justify-between gap-1 rounded-full border border-[#E2E8F0] bg-white p-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
                 {navItems.map((item) => {
                   const NavIcon = item.icon;
                   return (
                     <span
                       key={item.label}
-                      className={`flex flex-1 flex-col items-center gap-1 rounded-full py-2 ${
+                      className={`flex flex-1 flex-col items-center gap-1 rounded-full py-1.5 ${
                         item.active
                           ? 'bg-[#D8F0FA] text-[#003549]'
                           : 'text-[#94A3B8]'

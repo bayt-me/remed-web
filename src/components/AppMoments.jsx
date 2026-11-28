@@ -410,9 +410,6 @@ export default function AppMoments() {
             </ul>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <StatusPill tone="mint" pulse>
-                On-device by default
-              </StatusPill>
               <span className="text-xs font-semibold text-hint">
                 Step {activeIndex + 1} of {moments.length}
               </span>

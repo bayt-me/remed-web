@@ -276,10 +276,6 @@ export default function Insights() {
                       92% adherence
                     </p>
                   </div>
-                  <span className="pill pill-success">
-                    <CheckIcon className="h-2.5 w-2.5" />
-                    On track
-                  </span>
                 </div>
 
                 <div

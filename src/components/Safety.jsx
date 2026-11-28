@@ -141,9 +141,6 @@ export default function Safety() {
                         </p>
                       </div>
                     </div>
-                    <StatusPill tone="success" pulse>
-                      On-device
-                    </StatusPill>
                   </div>
 
                   <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-hairline bg-surface-variant p-2.5">
