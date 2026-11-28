@@ -1,4 +1,7 @@
-import { GITHUB_URL } from '../constants';
+import { Text } from '@astryxdesign/core/Text';
+import { GITHUB_URL, BYTEME_ORG_URL } from '../constants';
+
+const currentYear = new Date().getFullYear();
 
 export default function Footer() {
   return (
@@ -6,9 +9,11 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <span className="text-xl" role="img" aria-label="pill">💊</span>
-            <span className="text-lg font-bold text-white tracking-tight">REMED</span>
+          <div className="flex items-center gap-2.5">
+            <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 01-1.591.659H9.061a2.25 2.25 0 01-1.591-.659L5 14.5m14 0V5.846a3 3 0 00-.879-2.121l-.22-.22A3 3 0 0015.846 3H8.154a3 3 0 00-2.121.879l-.22.22A3 3 0 005 5.846V14.5" />
+            </svg>
+            <Text type="body" className="text-lg font-bold text-white tracking-tight">REMED</Text>
           </div>
 
           {/* Links */}
@@ -18,6 +23,14 @@ export default function Footer() {
             </a>
             <a href="#download" className="hover:text-white transition-colors">
               Download
+            </a>
+            <a
+              href={BYTEME_ORG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              ByteMe Team
             </a>
             <a
               href={GITHUB_URL}
@@ -35,14 +48,23 @@ export default function Footer() {
 
         {/* Disclaimer */}
         <div className="border-t border-slate-800 pt-6">
-          <p className="text-xs text-slate-500 text-center leading-relaxed max-w-2xl mx-auto mb-4">
+          <Text type="body" className="text-xs text-slate-500 text-center leading-relaxed max-w-2xl mx-auto mb-4">
             <strong className="text-slate-400">Medical Disclaimer:</strong> REMED is not a medical device
             and is not a substitute for professional medical advice, diagnosis, or treatment.
             Safety results are advisory warnings only.
-          </p>
-          <p className="text-xs text-slate-600 text-center">
-            &copy; {new Date().getFullYear()} ByteMe &middot; MIT License
-          </p>
+          </Text>
+          <Text type="body" className="text-xs text-slate-600 text-center">
+            &copy; {currentYear}{' '}
+            <a
+              href={BYTEME_ORG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 hover:text-white transition-colors underline underline-offset-2"
+            >
+              ByteMe Team
+            </a>
+            . All rights reserved.
+          </Text>
         </div>
       </div>
     </footer>

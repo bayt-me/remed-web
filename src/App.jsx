@@ -1,3 +1,5 @@
+import { Theme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -6,14 +8,16 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main>
-        <Hero />
-        <Features />
-        <Download />
-      </main>
-      <Footer />
-    </div>
+    <Theme theme={neutralTheme}>
+      <div className="min-h-screen bg-surface">
+        <Navbar />
+        <main>
+          <Hero />
+          <Features />
+          <Download />
+        </main>
+        <Footer />
+      </div>
+    </Theme>
   );
 }

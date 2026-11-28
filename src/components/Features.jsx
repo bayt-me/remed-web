@@ -1,3 +1,7 @@
+import { Card } from '@astryxdesign/core/Card';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Text } from '@astryxdesign/core/Text';
+
 const features = [
   {
     icon: (
@@ -65,7 +69,7 @@ const features = [
     ),
     title: 'Condition Specialization',
     description:
-      'Tailored monitoring for TB (DOTS streak tracking), Diabetes (glucose context), and Pregnancy (BP ≥ 140/90 alerts). Clinical tags sync to your care team.',
+      'Tailored monitoring for TB (DOTS streak tracking), Diabetes (glucose context), and Pregnancy (BP alerts). Clinical tags sync to your care team.',
     color: 'cyan',
   },
 ];
@@ -81,41 +85,41 @@ const colorMap = {
 
 export default function Features() {
   return (
-    <section id="features" className="py-20 sm:py-28 px-4 bg-slate-50">
+    <section id="features" className="py-20 sm:py-28 px-4 bg-surface-secondary">
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
         <div className="text-center mb-16">
-          <p className="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-3">
+          <Text type="body" className="text-sm font-semibold text-primary uppercase tracking-widest mb-3">
             Feature Walkthrough
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+          </Text>
+          <Heading level={2} className="text-3xl sm:text-4xl font-bold text-on-surface mb-4">
             Built for Real-World Healthcare
-          </h2>
-          <p className="text-slate-500 max-w-xl mx-auto text-lg">
+          </Heading>
+          <Text type="body" color="secondary" className="max-w-xl mx-auto text-lg">
             Every feature is designed around poor connectivity, cheap hardware, and patients
             who need simplicity above all else.
-          </p>
+          </Text>
         </div>
 
         {/* Feature grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature) => (
-            <div
+            <Card
               key={feature.title}
-              className="group bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all duration-200"
+              className="group bg-surface rounded-2xl p-6 shadow-sm border border-border hover:shadow-md hover:border-border-hover transition-all duration-200"
             >
               <div
                 className={`inline-flex items-center justify-center w-12 h-12 rounded-xl mb-4 transition-colors ${colorMap[feature.color]}`}
               >
                 {feature.icon}
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+              <Heading level={3} className="text-lg font-semibold text-on-surface mb-2">
                 {feature.title}
-              </h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              </Heading>
+              <Text type="body" color="secondary" className="text-sm leading-relaxed">
                 {feature.description}
-              </p>
-            </div>
+              </Text>
+            </Card>
           ))}
         </div>
       </div>

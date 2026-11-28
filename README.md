@@ -1,16 +1,62 @@
-# React + Vite
+# REMED Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> Official landing page for **REMED** — Offline-First Medication Management.
 
-Currently, two official plugins are available:
+REMED is developed by the **[ByteMe Team](https://github.com/bayt-me)**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## About REMED
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+REMED helps patients stay on track with their medication regimens without requiring an active internet connection. Key features include:
 
-## Expanding the Oxlint configuration
+- **Offline-First Functionality**: Dose logging, schedules, safety evaluations, and voice/AI features work seamlessly offline.
+- **Multi-Sensory Alarms**: Lockscreen alerts with loud audio, haptic feedback, and LED flash powered by Android exact alarms.
+- **Drug Safety Checker**: Verifies interactions against 10,000+ Philippine FDA formulations and 130,000+ drug interaction pairs.
+- **Prescription Label OCR**: Real-time camera recognition of medication instructions and dosage details.
+- **Bilingual Voice Fallback**: Speech-to-text assistance tailored for elderly and accessibility-focused users.
+- **Condition Specialization**: Dedicated modules for TB (DOTS streaks), Diabetes (glucose context), and Pregnancy (blood pressure alerts).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## Organization & Team
+
+- **Team**: ByteMe Team
+- **Official Organization**: [https://github.com/bayt-me](https://github.com/bayt-me)
+- **App Repository**: [https://github.com/bayt-me/remed-app](https://github.com/bayt-me/remed-app)
+
+---
+
+## License
+
+This project is **proprietary** and **not open source**.
+
+All rights are reserved by the **ByteMe Team**. Unauthorized copying, modification, redistribution, or reverse engineering of any portion of this project without explicit written permission is strictly prohibited. See [LICENSE](LICENSE) for details.
+
+---
+
+## Development
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18+)
+- `npm` or `pnpm`
+
+### Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run linter
+npm run lint
+
+# Preview production build
+npm run preview
+```
