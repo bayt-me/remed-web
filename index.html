@@ -1,11 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>REMED - Offline-First Medication Management</title>
-    <meta name="description" content="Never miss a dose, even offline. REMED keeps your medications on track with smart alarms, drug safety checks, and AI-powered features." />
+    <meta name="theme-color" content="#F7F9FB" />
+    <meta name="color-scheme" content="light dark" />
+    <title>REMED — Offline-First Medication Safety for Android</title>
+    <meta
+      name="description"
+      content="REMED is an offline-first medication companion for Android. Exact alarms, Philippine FDA drug safety checks, prescription scanning, bilingual voice input, and an on-device assistant — even when the signal drops."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="REMED — Offline-First Medication Safety" />
+    <meta
+      property="og:description"
+      content="Never miss a dose, even offline. Exact alarms, 10,000+ Philippine FDA formulations, 130,000+ interaction pairs, and a calm medication assistant."
+    />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var theme = localStorage.getItem('remed-theme');
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          }
+          var contrast = localStorage.getItem('remed-contrast') === 'true';
+          if (theme === 'dark') root.classList.add('dark');
+          if (contrast) root.classList.add('high-contrast');
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        } catch (error) {
+          /* Fall back to the default light theme. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

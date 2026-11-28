@@ -1,117 +1,220 @@
-import { QRCodeSVG } from 'qrcode.react';
-import { Button } from '@astryxdesign/core/Button';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Badge } from '@astryxdesign/core/Badge';
 import { APK_DOWNLOAD_URL } from '../constants';
+import PhonePreview from './PhonePreview';
+import StatusPill from './StatusPill';
+import {
+  ArrowDownIcon,
+  CheckIcon,
+  CpuIcon,
+  DownloadIcon,
+  ShieldIcon,
+} from './icons';
 
-const highlights = [
+const trustItems = [
+  'Android 8.0+',
+  'Offline-first core',
+  'Advisory safety only',
+];
+
+const stats = [
   {
-    label: 'Offline-First',
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-      </svg>
-    ),
+    value: '10k+',
+    label: 'PH FDA formulations',
+    detail: 'Searchable on-device',
   },
   {
-    label: 'Smart Alarms',
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-      </svg>
-    ),
+    value: '130k+',
+    label: 'Interaction pairs',
+    detail: 'DDInter safety data',
   },
   {
-    label: 'Drug Safety',
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-      </svg>
-    ),
+    value: '100%',
+    label: 'Offline core',
+    detail: 'No signal required',
+  },
+  {
+    value: '3-tier',
+    label: 'AI fallback',
+    detail: 'Cloud → device → rules',
   },
 ];
 
 export default function Hero() {
   return (
-    <section className="relative bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-900 pt-28 pb-20 sm:pt-32 sm:pb-28 px-4 overflow-hidden">
-      {/* Dot pattern overlay */}
+    <section
+      id="top"
+      className="relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40"
+    >
+      <div className="absolute inset-0 -z-20 bg-hero-wash" aria-hidden="true" />
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-x-0 top-0 -z-10 h-[42rem] bg-grid-lines opacity-60"
+        aria-hidden="true"
+      />
+      <div
+        className="decorative-glow animate-drift pointer-events-none absolute -right-40 -top-36 -z-10 h-[36rem] w-[36rem] rounded-full opacity-70 blur-2xl"
         style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)',
-          backgroundSize: '32px 32px',
+          background:
+            'radial-gradient(circle, color-mix(in srgb, var(--remed-primary) 20%, transparent) 0%, transparent 68%)',
         }}
+        aria-hidden="true"
+      />
+      <div
+        className="decorative-glow pointer-events-none absolute -left-32 top-[28rem] -z-10 h-[26rem] w-[26rem] rounded-full opacity-60 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, color-mix(in srgb, var(--remed-mint) 16%, transparent) 0%, transparent 70%)',
+        }}
+        aria-hidden="true"
       />
 
-      <div className="relative max-w-4xl mx-auto text-center">
-        {/* Top badge */}
-        <div className="inline-flex items-center gap-2 mb-8">
-          <Badge variant="neutral" className="bg-white/10 backdrop-blur-sm border border-white/15 text-blue-200 px-4 py-1.5 rounded-full">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-              <span className="text-xs sm:text-sm font-medium tracking-wide">
-                Offline-First Medication Management
-              </span>
-            </span>
-          </Badge>
-        </div>
-
-        {/* Headline */}
-        <Heading level={1} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight">
-          Never Miss a Dose.
-          <br />
-          <span className="bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
-            Even Offline.
-          </span>
-        </Heading>
-
-        {/* Subtitle */}
-        <Text type="body" className="text-base sm:text-lg lg:text-xl text-blue-200/90 max-w-2xl mx-auto mb-10 leading-relaxed">
-          REMED keeps your medications on track with smart alarms, drug safety checks,
-          and AI-powered features, all working without an internet connection.
-        </Text>
-
-        {/* Highlight pills */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-12">
-          {highlights.map(({ label, icon }) => (
-            <span
-              key={label}
-              className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 text-blue-100 px-4 py-2 rounded-full text-sm font-medium"
+      <div className="container-page">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-8 xl:gap-16">
+          <div>
+            <div
+              className="hero-enter"
+              style={{ animationDelay: '0ms' }}
             >
-              {icon} {label}
-            </span>
-          ))}
+              <StatusPill
+                tone="teal"
+                pulse
+                icon={<CpuIcon className="h-3.5 w-3.5" />}
+              >
+                100% offline · On-device clinical engine
+              </StatusPill>
+            </div>
+
+            <h1
+              className="hero-enter mt-5 text-[clamp(2.6rem,4.2vw+0.4rem,4rem)] font-extrabold leading-[0.99] tracking-[-0.05em] text-ink"
+              style={{ animationDelay: '70ms' }}
+            >
+              Never miss a dose.
+              <br />
+              <span className="text-gradient">Even offline.</span>
+            </h1>
+
+            <p
+              className="hero-enter mt-5 max-w-xl text-[1.02rem] leading-relaxed text-muted sm:text-lg"
+              style={{ animationDelay: '140ms' }}
+            >
+              REMED is a calm, offline-first medication companion for Android.
+              Exact alarms, Philippine FDA drug checks, prescription scanning,
+              and an on-device assistant — even when the signal drops.
+            </p>
+
+            <div
+              className="hero-enter mt-8 flex flex-wrap items-center gap-3"
+              style={{ animationDelay: '210ms' }}
+            >
+              <a
+                href={APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-lg"
+              >
+                <DownloadIcon className="h-[18px] w-[18px]" />
+                Download for Android
+              </a>
+              <a href="#moments" className="btn btn-secondary btn-lg">
+                See the app tour
+                <ArrowDownIcon className="h-4 w-4" />
+              </a>
+            </div>
+
+            <ul
+              className="hero-enter mt-6 flex flex-wrap gap-x-5 gap-y-2"
+              style={{ animationDelay: '280ms' }}
+            >
+              {trustItems.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted"
+                >
+                  <CheckIcon className="h-3.5 w-3.5 text-success" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div
+              className="hero-enter mt-8 flex max-w-lg items-start gap-3 rounded-2xl border border-hairline bg-surface p-3.5 shadow-card"
+              style={{ animationDelay: '340ms' }}
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary">
+                <ShieldIcon className="h-[18px] w-[18px]" />
+              </span>
+              <div>
+                <p className="text-xs font-bold text-ink">
+                  Advisory safety, never automatic changes.
+                </p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
+                  Every dose change and schedule edit needs your explicit
+                  confirmation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="hero-enter relative"
+            style={{ animationDelay: '180ms' }}
+          >
+            <div
+              className="decorative-glow pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, color-mix(in srgb, var(--remed-primary) 22%, transparent) 0%, transparent 68%)',
+              }}
+              aria-hidden="true"
+            />
+
+            <PhonePreview />
+
+            <div className="animate-float pointer-events-none absolute -left-2 top-20 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 shadow-card sm:flex lg:-left-8">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-container text-success">
+                <CheckIcon className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-[11px] font-bold text-ink">
+                  Dose logged
+                </span>
+                <span className="block text-[10px] text-muted">
+                  +1 to a 14-day streak
+                </span>
+              </span>
+            </div>
+
+            <div
+              className="animate-float-slow pointer-events-none absolute -right-2 bottom-28 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 shadow-card sm:flex lg:-right-7"
+              style={{ animationDelay: '1.2s' }}
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-primary">
+                <ShieldIcon className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-[11px] font-bold text-ink">
+                  No interactions
+                </span>
+                <span className="block text-[10px] text-muted">
+                  Checked on-device
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* Download CTA + QR */}
-        <div className="flex flex-col items-center gap-6">
-          <Button
-            variant="primary"
-            as="a"
-            href={APK_DOWNLOAD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all duration-200 hover:scale-[1.03] shadow-xl shadow-emerald-500/20"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
-            </svg>
-            Download APK
-          </Button>
-
-          <div className="bg-white p-3 rounded-2xl shadow-lg shadow-black/10">
-            <QRCodeSVG
-              value={APK_DOWNLOAD_URL}
-              size={112}
-              bgColor="#ffffff"
-              fgColor="#0f172a"
-              level="M"
-            />
-          </div>
-          <Text type="body" className="text-blue-300/80 text-sm">
-            Scan QR code to download on your Android device
-          </Text>
+        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-hairline bg-hairline shadow-card lg:mt-20 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="bg-surface p-5 sm:p-6">
+              <p className="text-[1.45rem] font-extrabold tracking-[-0.03em] text-ink">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-primary">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                {stat.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

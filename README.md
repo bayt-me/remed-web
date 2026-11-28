@@ -60,3 +60,15 @@ npm run lint
 # Preview production build
 npm run preview
 ```
+
+---
+
+## Deployment & CI/CD
+
+An automated GitHub Actions workflow is set up at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) that automatically runs on pushes to `main` and manual triggers (`workflow_dispatch`).
+
+### What the workflow does:
+1. Runs code quality checks (`npm run lint`).
+2. Builds production static assets (`npm run build`).
+3. **GitHub Pages**: Automatically deploys the built bundle directly to GitHub Pages.
+4. **External Hosting Platforms (Vercel, Netlify, Render, Cloudflare, etc.)**: If you use an external hosting platform with a Deploy Hook, you can optionally set a repository secret named `DEPLOY_HOOK_URL`. The workflow will trigger the hook automatically whenever a new build is produced.

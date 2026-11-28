@@ -1,81 +1,203 @@
-import { useState } from 'react';
-import { Button } from '@astryxdesign/core/Button';
-import { Text } from '@astryxdesign/core/Text';
+import { useEffect, useState } from 'react';
 import { APK_DOWNLOAD_URL } from '../constants';
+import Logo from './Logo';
+import {
+  AccessibilityIcon,
+  CloseIcon,
+  DownloadIcon,
+  MenuIcon,
+  MoonIcon,
+  SunIcon,
+} from './icons';
 
-export default function Navbar() {
+const links = [
+  { href: '#why', label: 'Why REMED' },
+  { href: '#safety', label: 'Safety' },
+  { href: '#features', label: 'Capabilities' },
+  { href: '#moments', label: 'App tour' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+export default function Navbar({
+  theme,
+  onToggleTheme,
+  highContrast,
+  onToggleHighContrast,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isDark = theme === 'dark';
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-sm border-b border-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 group">
-            <svg className="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 01-1.591.659H9.061a2.25 2.25 0 01-1.591-.659L5 14.5m14 0V5.846a3 3 0 00-.879-2.121l-.22-.22A3 3 0 0015.846 3H8.154a3 3 0 00-2.121.879l-.22.22A3 3 0 005 5.846V14.5" />
-            </svg>
-            <Text type="body" className="text-xl font-bold text-on-surface tracking-tight">REMED</Text>
-          </a>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <nav
+        aria-label="Primary navigation"
+        className={`nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-[26px] px-2.5 transition-all duration-300 sm:px-4 ${
+          scrolled ? 'h-14' : 'h-16'
+        }`}
+      >
+        <a
+          href="#top"
+          className="rounded-full p-1 transition-transform duration-300 hover:scale-[1.02]"
+          aria-label="REMED home"
+        >
+          <Logo markClassName="h-8 w-8" />
+        </a>
 
-          {/* Desktop nav links */}
-          <div className="hidden md:flex items-center gap-6">
-            <a href="#features" className="text-on-surface-secondary hover:text-on-surface transition-colors text-sm font-medium">
-              Features
-            </a>
-            <a href="#download" className="text-on-surface-secondary hover:text-on-surface transition-colors text-sm font-medium">
-              Download
-            </a>
-            <Button
-              variant="primary"
-              as="a"
-              href={APK_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg text-sm"
+        <div className="hidden items-center gap-0.5 lg:flex">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-3 py-2 text-[0.8125rem] font-semibold text-muted transition-colors hover:bg-surface-variant hover:text-ink"
             >
-              Download APK
-            </Button>
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-surface-hover transition-colors"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <svg className="w-6 h-6 text-on-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {menuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+              {link.label}
+            </a>
+          ))}
         </div>
 
-        {/* Mobile dropdown */}
-        {menuOpen && (
-          <div className="md:hidden py-4 border-t border-border space-y-2">
-            <a href="#features" onClick={() => setMenuOpen(false)} className="block py-2 text-on-surface-secondary hover:text-on-surface text-sm font-medium">
-              Features
-            </a>
-            <a href="#download" onClick={() => setMenuOpen(false)} className="block py-2 text-on-surface-secondary hover:text-on-surface text-sm font-medium">
-              Download
-            </a>
-            <Button
-              variant="primary"
-              as="a"
-              href={APK_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block mt-2 w-full text-center rounded-lg text-sm"
-            >
-              Download APK
-            </Button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="btn btn-ghost btn-icon btn-sm"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {isDark ? (
+              <SunIcon className="h-[18px] w-[18px]" />
+            ) : (
+              <MoonIcon className="h-[18px] w-[18px]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleHighContrast}
+            className={`btn btn-icon btn-sm hidden sm:inline-flex ${
+              highContrast ? 'btn-secondary' : 'btn-ghost'
+            }`}
+            aria-label={
+              highContrast ? 'Disable high contrast mode' : 'Enable high contrast mode'
+            }
+            aria-pressed={highContrast}
+            title="High contrast"
+          >
+            <AccessibilityIcon className="h-[18px] w-[18px]" />
+          </button>
+
+          <a
+            href={APK_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-sm hidden sm:inline-flex"
+          >
+            <DownloadIcon className="h-4 w-4" />
+            Download APK
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="btn btn-ghost btn-icon btn-sm lg:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {menuOpen ? (
+              <CloseIcon className="h-5 w-5" />
+            ) : (
+              <MenuIcon className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {menuOpen ? (
+        <div
+          id="mobile-navigation"
+          className="nav-shell mx-auto mt-2 max-w-7xl rounded-[26px] p-3 lg:hidden"
+        >
+          <div className="flex flex-col">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="rounded-2xl px-4 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-variant hover:text-ink"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
-        )}
-      </div>
-    </nav>
+
+          <div className="my-2 h-px bg-hairline" />
+
+          <div className="grid gap-2 px-1 pb-1">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                {isDark ? (
+                  <SunIcon className="h-4 w-4" />
+                ) : (
+                  <MoonIcon className="h-4 w-4" />
+                )}
+                Dark mode
+              </span>
+              <span className={`pill ${isDark ? 'pill-teal' : 'pill-neutral'}`}>
+                {isDark ? 'On' : 'Off'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleHighContrast}
+              className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <AccessibilityIcon className="h-4 w-4" />
+                High contrast
+              </span>
+              <span
+                className={`pill ${highContrast ? 'pill-teal' : 'pill-neutral'}`}
+              >
+                {highContrast ? 'On' : 'Off'}
+              </span>
+            </button>
+          </div>
+
+          <a
+            href={APK_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+            className="btn btn-primary mt-2 w-full"
+          >
+            <DownloadIcon className="h-4 w-4" />
+            Download APK
+          </a>
+        </div>
+      ) : null}
+    </header>
   );
 }

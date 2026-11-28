@@ -1,87 +1,160 @@
-import { QRCodeSVG } from 'qrcode.react';
-import { Button } from '@astryxdesign/core/Button';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { APK_DOWNLOAD_URL } from '../constants';
+import { APK_DOWNLOAD_URL, GITHUB_URL } from '../constants';
+import { LogoMark } from './Logo';
+import QrInstallCard from './QrInstallCard';
+import StatusPill from './StatusPill';
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  DownloadIcon,
+  GithubIcon,
+  ShieldIcon,
+} from './icons';
+
+const requirements = [
+  'Android 8.0 or newer',
+  'Latest signed APK from GitHub Releases',
+  'Core reminders and safety checks work offline',
+];
+
+const steps = [
+  {
+    title: 'Download the APK',
+    detail: 'Grab the latest release build directly from GitHub.',
+  },
+  {
+    title: 'Allow the install',
+    detail: 'Approve installs from your browser when Android asks.',
+  },
+  {
+    title: 'Add a medication',
+    detail: 'Scan a label or enter it manually, then confirm the schedule.',
+  },
+];
 
 export default function Download() {
   return (
-    <section
-      id="download"
-      className="relative py-20 sm:py-28 px-4 bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-900 overflow-hidden"
-    >
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl" />
+    <section id="download" className="section">
+      <div className="container-page">
+        <div className="relative overflow-hidden rounded-[32px] bg-hero p-6 text-white shadow-phone sm:p-9 lg:p-12">
+          <div
+            className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/10"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-mint/10"
+            aria-hidden="true"
+          />
+          <LogoMark
+            className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 opacity-[0.07]"
+            decorative
+          />
 
-      <div className="relative max-w-3xl mx-auto text-center">
-        <Text type="body" className="text-sm font-semibold text-blue-300 uppercase tracking-widest mb-3">
-          Get Started
-        </Text>
-        <Heading level={2} className="text-3xl sm:text-4xl font-bold text-white mb-4">
-          Download REMED for Android
-        </Heading>
-        <Text type="body" className="text-blue-200/80 text-lg mb-12 max-w-lg mx-auto">
-          Built for the phones your patients actually carry.
-          Works the moment you install it. No account required.
-        </Text>
+          <div className="relative grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-14">
+            <div>
+              <StatusPill
+                onDark
+                pulse
+                icon={<DownloadIcon className="h-3.5 w-3.5" />}
+              >
+                Android APK · Latest release
+              </StatusPill>
 
-        {/* Download card */}
-        <div className="inline-flex flex-col sm:flex-row items-center gap-8 bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-8 sm:p-10">
-          {/* QR */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="bg-white p-3 rounded-2xl">
-              <QRCodeSVG
-                value={APK_DOWNLOAD_URL}
-                size={140}
-                bgColor="#ffffff"
-                fgColor="#0f172a"
-                level="M"
-              />
+              <h2 className="mt-5 text-[clamp(2rem,3.4vw+0.7rem,3.15rem)] font-extrabold leading-[1.02] tracking-[-0.045em]">
+                Put REMED on the phone
+                <br />
+                you already carry.
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+                REMED is distributed as a signed Android APK through GitHub
+                Releases. Install the latest build, add your first medication,
+                and the core reminder and safety experience works offline from
+                there.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={APK_DOWNLOAD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-white btn-lg"
+                >
+                  <DownloadIcon className="h-[18px] w-[18px]" />
+                  Download APK
+                </a>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-glass btn-lg"
+                >
+                  <GithubIcon className="h-[18px] w-[18px]" />
+                  View on GitHub
+                  <ArrowUpRightIcon className="h-4 w-4" />
+                </a>
+              </div>
+
+              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                {requirements.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex items-start gap-2 text-xs font-semibold text-white/75"
+                  >
+                    <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7 grid gap-2 sm:grid-cols-3">
+                {steps.map((step, index) => (
+                  <div
+                    key={step.title}
+                    className="rounded-[16px] border border-white/15 bg-white/[0.07] p-3 backdrop-blur"
+                  >
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/15 text-[9px] font-extrabold text-white">
+                      {index + 1}
+                    </span>
+                    <p className="mt-2 text-[11px] font-bold leading-snug text-white">
+                      {step.title}
+                    </p>
+                    <p className="mt-1 text-[10px] leading-relaxed text-white/60">
+                      {step.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <Text type="body" className="text-blue-300/70 text-xs font-medium">
-              Scan with phone camera
-            </Text>
-          </div>
 
-          {/* Divider */}
-          <div className="hidden sm:block w-px h-40 bg-white/15" />
-          <div className="sm:hidden h-px w-40 bg-white/15" />
+            <div className="relative mx-auto w-full max-w-[320px]">
+              <div className="rounded-[28px] border border-white/20 bg-white/10 p-4 backdrop-blur">
+                <div className="rounded-[22px] bg-white p-4 text-center">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#00668B]">
+                    Scan to install
+                  </p>
+                  <div className="mt-3 flex justify-center">
+                    <QrInstallCard size={168} caption={null} />
+                  </div>
+                  <p className="mt-3 text-[11px] font-semibold text-muted">
+                    Points to the latest GitHub release
+                  </p>
+                  <div className="mt-3 flex items-center justify-center gap-2 border-t border-hairline pt-3">
+                    <span className="pill pill-teal">Android 8.0+</span>
+                    <span className="pill pill-neutral">APK</span>
+                  </div>
+                </div>
 
-          {/* Button + info */}
-          <div className="flex flex-col items-center sm:items-start gap-4">
-            <Button
-              variant="primary"
-              as="a"
-              href={APK_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all duration-200 hover:scale-[1.03] shadow-xl shadow-emerald-500/20"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
-              </svg>
-              Download APK
-            </Button>
-            <ul className="text-sm text-blue-200/70 space-y-1 text-left">
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                Android 8.0+
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                No sign-up needed
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                Works immediately offline
-              </li>
-            </ul>
+                <div className="mt-3 flex items-start gap-2 rounded-[14px] border border-white/15 bg-white/[0.07] p-3">
+                  <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                  <p className="text-[10px] leading-relaxed text-white/70">
+                    <strong className="font-bold text-white">
+                      Verify before installing.
+                    </strong>{' '}
+                    Only install builds from the official repository.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
