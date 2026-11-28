@@ -56,9 +56,6 @@ export default function Footer() {
               the phones patients actually carry.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <StatusPill tone="mint" pulse>
-                Offline-first
-              </StatusPill>
               <StatusPill tone="neutral">Android 8.0+</StatusPill>
             </div>
           </div>

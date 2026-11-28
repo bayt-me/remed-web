@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import StatusPill, { PulseDot } from './StatusPill';
+import fakePrescription from '../assets/fake-prescription.jpg';
 import {
   AssistantIcon,
   BellIcon,
@@ -144,27 +145,11 @@ function ScanMockup() {
           aria-hidden="true"
         />
 
-        <div className="absolute inset-x-5 top-6 -rotate-[4deg] rounded-[14px] bg-white p-3.5 text-[#0F172A] shadow-[0_18px_30px_-18px_rgba(0,0,0,0.8)]">
-          <div className="flex items-center justify-between">
-            <p className="text-[7px] font-extrabold uppercase tracking-[0.16em] text-[#00668B]">
-              Prescription
-            </p>
-            <span className="rounded-full bg-[#DCFCE7] px-1.5 py-0.5 text-[6px] font-bold text-[#15803D]">
-              Rx
-            </span>
-          </div>
-          <p className="mt-2 text-[15px] font-extrabold tracking-[-0.02em]">
-            Amoxicillin 500 mg
-          </p>
-          <p className="mt-0.5 text-[9px] text-[#475569]">
-            1 capsule every 8 hours for 7 days
-          </p>
-          <div className="mt-2.5 h-px bg-[#E2E8F0]" />
-          <div className="mt-2 flex items-center justify-between text-[7px] text-[#94A3B8]">
-            <span>Take with food</span>
-            <span>Dr. Reyes</span>
-          </div>
-        </div>
+        <img
+          src={fakePrescription}
+          alt="A handwritten prescription"
+          className="absolute left-1/2 top-5 h-[calc(100%-2.5rem)] -translate-x-1/2 -rotate-[4deg] rounded-[10px] object-contain shadow-[0_18px_30px_-18px_rgba(0,0,0,0.8)]"
+        />
 
         <span
           className="pointer-events-none absolute left-4 top-4 h-5 w-5 rounded-tl-md border-l-2 border-t-2 border-mint"
@@ -231,10 +216,6 @@ function AssistantMockup() {
           <p className="text-[12px] font-bold text-ink">REMED Assistant</p>
           <p className="text-[9px] text-muted">Local context · English / Filipino</p>
         </div>
-        <StatusPill tone="mint">
-          <PulseDot />
-          Ready
-        </StatusPill>
       </div>
 
       <div className="mt-4 space-y-2.5">
