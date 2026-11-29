@@ -1,7 +1,12 @@
 import { APK_DOWNLOAD_URL, BYTEME_ORG_URL, GITHUB_URL } from '../constants';
 import Logo from './Logo';
 import StatusPill from './StatusPill';
-import { ArrowDownIcon, ArrowUpRightIcon, GithubIcon } from './icons';
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  DownloadIcon,
+  GithubIcon,
+} from './icons';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -40,7 +45,11 @@ function FooterLink({ href, label, external = false }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-hairline bg-surface">
+    <footer className="relative overflow-hidden border-t border-hairline bg-surface">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent"
+        aria-hidden="true"
+      />
       <div className="container-page py-12 sm:py-14">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_0.7fr_0.8fr_1fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
@@ -57,7 +66,17 @@ export default function Footer() {
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <StatusPill tone="neutral">Android 8.0+</StatusPill>
+              <StatusPill tone="teal">Offline-first</StatusPill>
             </div>
+            <a
+              href={APK_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm mt-5"
+            >
+              <DownloadIcon className="h-4 w-4" />
+              Download APK
+            </a>
           </div>
 
           <div>

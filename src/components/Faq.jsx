@@ -80,10 +80,15 @@ export default function Faq() {
                   open={index === 0}
                 >
                   <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
-                    <span className="text-sm font-bold leading-snug text-ink">
-                      {faq.question}
+                    <span className="flex min-w-0 items-baseline gap-3">
+                      <span className="hidden text-[10px] font-extrabold tracking-[0.12em] text-hint sm:inline">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-sm font-bold leading-snug text-ink">
+                        {faq.question}
+                      </span>
                     </span>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-variant text-primary transition-colors group-hover:bg-primary-container">
+                    <span className="faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-variant text-primary transition-colors group-hover:bg-primary-container">
                       <PlusIcon className="faq-icon h-4 w-4 transition-transform duration-200" />
                     </span>
                   </summary>

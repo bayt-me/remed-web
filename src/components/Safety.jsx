@@ -72,8 +72,21 @@ export default function Safety() {
   return (
     <section
       id="safety"
-      className="section border-y border-hairline bg-surface"
+      className="section relative overflow-hidden border-y border-hairline bg-surface"
     >
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-dots opacity-40"
+        aria-hidden="true"
+      />
+      <div
+        className="decorative-glow pointer-events-none absolute -left-24 top-1/2 -z-10 h-80 w-80 -translate-y-1/2 rounded-full opacity-50 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, color-mix(in srgb, var(--remed-primary) 16%, transparent), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
       <div className="container-page">
         <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <div>
@@ -83,17 +96,29 @@ export default function Safety() {
               lead="Before a dose is logged, REMED checks it against the medication, allergy, and interaction context already on your phone."
             />
 
-            <ul className="mt-7 space-y-4">
-              {checks.map((check) => (
-                <li key={check.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success-container text-success">
+            <div className="mt-8 flex items-center gap-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-hint">
+                What gets checked
+              </span>
+              <span className="h-px flex-1 bg-hairline" aria-hidden="true" />
+            </div>
+
+            <ul className="mt-4 space-y-4">
+              {checks.map((check, index) => (
+                <li key={check.title} className="group flex items-start gap-3">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success-container text-success ring-1 ring-inset ring-success/15">
                     <CheckIcon className="h-3.5 w-3.5" />
                   </span>
-                  <span>
-                    <span className="block text-sm font-bold text-ink">
-                      {check.title}
+                  <span className="min-w-0">
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-[10px] font-extrabold tracking-[0.12em] text-hint">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="block text-sm font-bold text-ink">
+                        {check.title}
+                      </span>
                     </span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">
                       {check.detail}
                     </span>
                   </span>
@@ -101,8 +126,8 @@ export default function Safety() {
               ))}
             </ul>
 
-            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-hairline bg-info-container p-4">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-info">
+            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-info/20 bg-info-container/80 p-4">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-info shadow-sm">
                 <ShieldIcon className="h-4 w-4" />
               </span>
               <p className="text-xs leading-relaxed text-info">
