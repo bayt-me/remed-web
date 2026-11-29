@@ -817,6 +817,61 @@
     font-weight: 700;
   }
 
+  .feature-grid {
+    animation: content-settle 440ms var(--ease-out) both;
+  }
+
+  .moment-tabs {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .moment-tab {
+    position: relative;
+    z-index: 1;
+  }
+
+  .moment-tab[aria-selected="true"] svg {
+    animation: tab-icon-pop 420ms var(--ease-out) both;
+  }
+
+  .moment-stage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9% -12%;
+    border-radius: 3rem;
+    background: linear-gradient(
+      120deg,
+      transparent 24%,
+      color-mix(in srgb, var(--remed-primary) 9%, transparent) 48%,
+      transparent 72%
+    );
+    background-size: 220% 100%;
+    animation: stage-shimmer 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .moment-stage > :last-child {
+    animation: mockup-hover 6s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  .download-install-card {
+    animation: install-card-float 7s ease-in-out infinite;
+  }
+
+  .download-install-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1.5rem;
+    border-radius: 2.5rem;
+    background: radial-gradient(circle, rgba(110, 231, 183, 0.24), transparent 67%);
+    filter: blur(14px);
+    animation: glow-breathe 4s ease-in-out infinite;
+  }
+
   .bg-hero {
     background-image: var(--remed-hero-gradient);
   }
@@ -1182,6 +1237,41 @@
   }
 }
 
+@keyframes content-settle {
+  from {
+    opacity: 0.6;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tab-icon-pop {
+  50% { transform: scale(1.22) rotate(-8deg); }
+}
+
+@keyframes stage-shimmer {
+  0%, 18% { background-position: 110% 0; }
+  52%, 100% { background-position: -120% 0; }
+}
+
+@keyframes mockup-hover {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-0.45deg); }
+}
+
+@keyframes install-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+
 @keyframes float-gentle {
   0%,
   100% {
@@ -1324,6 +1414,15 @@
   .skeleton,
   .ring-progress,
   .mobile-menu-enter {
+    animation: none !important;
+  }
+
+  .feature-grid,
+  .moment-tab[aria-selected="true"] svg,
+  .moment-stage::before,
+  .moment-stage > :last-child,
+  .download-install-card,
+  .download-install-card::before {
     animation: none !important;
   }
 

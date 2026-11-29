@@ -356,7 +356,7 @@ export default function AppMoments() {
           <div
             role="tablist"
             aria-label="App moments"
-            className="mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-hairline bg-surface p-1 shadow-card"
+            className="moment-tabs mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-hairline bg-surface p-1 shadow-card"
           >
             {moments.map((moment, index) => {
               const MomentIcon = moment.icon;
@@ -372,7 +372,7 @@ export default function AppMoments() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(moment.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition-all duration-300 ${
+                  className={`moment-tab inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition-all duration-300 ${
                     selected
                       ? 'bg-hero text-white shadow-[0_8px_18px_-8px_rgba(0,102,139,0.7)]'
                       : 'text-muted hover:bg-surface-variant hover:text-ink'
@@ -460,7 +460,7 @@ export default function AppMoments() {
 
           <div
             key={`mockup-${activeMoment.id}`}
-            className="animate-fade-up relative mx-auto w-full max-w-[400px]"
+            className="moment-stage animate-fade-up relative mx-auto w-full max-w-[400px]"
             style={{ animationDelay: '60ms' }}
             aria-hidden="true"
           >
