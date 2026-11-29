@@ -172,7 +172,11 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          key={filter}
+          className="feature-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          aria-live="polite"
+        >
           {visible.map((feature, index) => {
             const FeatureIcon = feature.icon;
             return (

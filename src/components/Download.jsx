@@ -141,7 +141,7 @@ export default function Download() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[320px]">
+            <div className="download-install-card relative mx-auto w-full max-w-[320px]">
               <div className="rounded-[28px] border border-white/20 bg-white/10 p-4 backdrop-blur">
                 <div className="rounded-[22px] bg-white p-4 text-center">
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#00668B]">
