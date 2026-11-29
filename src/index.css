@@ -1055,6 +1055,62 @@
   transform: translateY(1px) scale(0.985);
 }
 
+/* Add a little depth to the page without competing with its content. */
+.section:nth-of-type(even) {
+  background-image: radial-gradient(
+    ellipse 55% 45% at 100% 18%,
+    color-mix(in srgb, var(--remed-primary) 4%, transparent),
+    transparent 75%
+  );
+}
+
+.eyebrow-line {
+  transform-origin: left center;
+  animation: line-breathe 3.6s ease-in-out infinite;
+}
+
+.feature-card .icon-badge {
+  transition: transform 320ms var(--ease-out), box-shadow 320ms ease;
+}
+
+.feature-card:hover .icon-badge {
+  transform: translateY(-3px) rotate(-5deg) scale(1.06);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--feature-accent) 22%, transparent);
+}
+
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.22) 48%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 700ms var(--ease-out);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(130%);
+}
+
+.stat-cell:hover > p:first-child {
+  animation: stat-pop 380ms var(--ease-out);
+}
+
+@keyframes line-breathe {
+  0%, 100% { transform: scaleX(.78); opacity: .65; }
+  50% { transform: scaleX(1.12); opacity: 1; }
+}
+
+@keyframes stat-pop {
+  50% { transform: translateY(-3px); }
+}
+
 @media (max-width: 640px) {
   .section {
     padding-block: 4.25rem;
@@ -1279,9 +1335,17 @@
 
   .card-hover,
   .btn,
+  .eyebrow-line,
+  .feature-card .icon-badge,
+  .stat-cell > p:first-child,
   .feature-card::before,
   .feature-card::after {
     transition: none !important;
+  }
+
+  .eyebrow-line,
+  .stat-cell:hover > p:first-child {
+    animation: none !important;
   }
 
   .card-hover:hover,
