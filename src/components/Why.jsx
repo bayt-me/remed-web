@@ -11,6 +11,7 @@ const principles = [
   {
     icon: WifiOffIcon,
     tone: 'tone-teal',
+    accent: 'var(--remed-primary)',
     title: 'Works offline',
     description:
       'Reminders, dose logs, safety checks, and summaries keep working without a network connection.',
@@ -18,6 +19,7 @@ const principles = [
   {
     icon: CpuIcon,
     tone: 'tone-indigo',
+    accent: 'var(--remed-indigo)',
     title: 'Runs on everyday phones',
     description:
       'The core experience stays lightweight. On-device AI is optional and gated by available memory.',
@@ -25,6 +27,7 @@ const principles = [
   {
     icon: LockIcon,
     tone: 'tone-emerald',
+    accent: 'var(--remed-emerald)',
     title: 'Privacy by default',
     description:
       'Health data stays on your device. Cloud calls carry de-identified context only.',
@@ -32,6 +35,7 @@ const principles = [
   {
     icon: UsersIcon,
     tone: 'tone-coral',
+    accent: 'var(--remed-coral)',
     title: 'Designed for clarity',
     description:
       'Plain language, large touch targets, and bilingual voice input for low-literacy or elderly users.',
@@ -40,9 +44,18 @@ const principles = [
 
 export default function Why() {
   return (
-    <section id="why" className="section">
+    <section id="why" className="section relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute -left-24 top-32 -z-10 h-72 w-72 rounded-full opacity-50 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, color-mix(in srgb, var(--remed-mint) 14%, transparent), transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
       <div className="container-page">
-        <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.68fr] lg:items-end">
           <SectionHeading
             eyebrow="Why REMED"
             title="Built for the realities of daily medication."
@@ -51,13 +64,17 @@ export default function Why() {
 
           <div className="card-inset relative overflow-hidden p-5 sm:p-6">
             <span
-              className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-mint/15 blur-2xl"
+              className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-mint/20 blur-2xl"
               aria-hidden="true"
             />
-            <p className="relative text-sm font-semibold leading-relaxed text-ink">
-              “Offline isn’t a fallback. It’s the foundation.”
+            <span className="quote-mark block" aria-hidden="true">
+              “
+            </span>
+            <p className="relative mt-2 text-base font-semibold leading-relaxed text-ink">
+              Offline isn’t a fallback. It’s the foundation.
             </p>
-            <p className="relative mt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+            <p className="relative mt-3 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">
+              <span className="h-px w-5 bg-primary/50" aria-hidden="true" />
               REMED design principle
             </p>
           </div>
@@ -68,14 +85,19 @@ export default function Why() {
             const PrincipleIcon = principle.icon;
             return (
               <Reveal key={principle.title} delay={index * 70}>
-                <article className="card card-hover relative h-full overflow-hidden p-6">
-                  <span className="absolute right-5 top-5 text-[10px] font-extrabold tracking-[0.16em] text-hint">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className={`icon-badge ${principle.tone}`}>
-                    <PrincipleIcon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 text-base font-bold tracking-[-0.01em] text-ink">
+                <article
+                  className="card card-hover feature-card relative h-full p-6"
+                  style={{ '--feature-accent': principle.accent }}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className={`icon-badge ${principle.tone}`}>
+                      <PrincipleIcon className="h-5 w-5" />
+                    </span>
+                    <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-hairline px-2 text-[10px] font-extrabold tracking-[0.12em] text-hint">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-base font-bold tracking-[-0.01em] text-ink">
                     {principle.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
