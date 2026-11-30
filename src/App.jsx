@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
+import PromoBar from './components/PromoBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Why from './components/Why';
@@ -41,9 +42,15 @@ function getInitialHighContrast() {
   return getStoredValue('remed-contrast') === 'true';
 }
 
+function getInitialPromoVisibility() {
+  if (typeof window === 'undefined') return true;
+  return getStoredValue('remed-promo-dismissed') !== 'true';
+}
+
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [highContrast, setHighContrast] = useState(getInitialHighContrast);
+  const [promoOpen, setPromoOpen] = useState(getInitialPromoVisibility);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -78,6 +85,15 @@ export default function App() {
     setHighContrast((previous) => !previous);
   };
 
+  const dismissPromo = () => {
+    setPromoOpen(false);
+    try {
+      window.localStorage.setItem('remed-promo-dismissed', 'true');
+    } catch {
+      /* Storage can be unavailable in private modes. */
+    }
+  };
+
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <a
@@ -87,7 +103,10 @@ export default function App() {
         Skip to content
       </a>
 
+      {promoOpen ? <PromoBar onDismiss={dismissPromo} /> : null}
+
       <Navbar
+        hasPromo={promoOpen}
         theme={theme}
         onToggleTheme={toggleTheme}
         highContrast={highContrast}

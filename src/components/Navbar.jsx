@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { APK_DOWNLOAD_URL } from '../constants';
+import { APK_DOWNLOAD_URL, SUBSCRIBE_URL } from '../constants';
 import Logo from './Logo';
 import {
   AccessibilityIcon,
+  BellIcon,
   CloseIcon,
   DownloadIcon,
   MenuIcon,
@@ -21,6 +22,7 @@ const links = [
 const sectionIds = links.map((link) => link.href.slice(1));
 
 export default function Navbar({
+  hasPromo,
   theme,
   onToggleTheme,
   highContrast,
@@ -28,7 +30,6 @@ export default function Navbar({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [active, setActive] = useState('');
   const isDark = theme === 'dark';
 
@@ -37,12 +38,8 @@ export default function Navbar({
 
     const update = () => {
       frame = 0;
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrolled(window.scrollY > 12);
-      setProgress(
-        scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0,
-      );
+      const threshold = hasPromo ? 44 : 8;
+      setScrolled(window.scrollY > threshold);
     };
 
     const onScroll = () => {
@@ -58,7 +55,7 @@ export default function Navbar({
       window.removeEventListener('resize', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [hasPromo]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined;
@@ -117,54 +114,53 @@ export default function Navbar({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <nav
-        aria-label="Primary navigation"
-        className={`nav-shell relative mx-auto flex max-w-7xl items-center justify-between rounded-[26px] px-2.5 transition-all duration-300 sm:px-4 ${
-          scrolled ? 'h-14 shadow-dock' : 'h-16'
+    <>
+      <header
+        className={`remed-nav ${scrolled ? 'is-scrolled' : ''} ${
+          hasPromo ? 'has-promo' : ''
         }`}
       >
-        <a
-          href="#top"
-          className="group rounded-full p-1 transition-transform duration-300 hover:scale-[1.02]"
-          aria-label="REMED home"
-        >
-          <Logo markClassName="h-8 w-8" />
-        </a>
+        <div className="remed-nav-block remed-nav-left">
+          <a
+            href="#top"
+            className="remed-nav-logo group rounded-full p-0.5 transition-transform duration-300 hover:scale-[1.02]"
+            aria-label="REMED home"
+          >
+            <Logo markClassName="h-8 w-8" />
+          </a>
 
-        <div className="hidden items-center gap-0.5 lg:flex">
-          {links.map((link) => {
-            const isActive = active === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? 'true' : undefined}
-                className={`group relative inline-flex items-center gap-2 rounded-full px-3 py-2 text-[0.8125rem] font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-surface-variant text-ink'
-                    : 'text-muted hover:bg-surface-variant hover:text-ink'
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
-                    isActive
-                      ? 'bg-primary'
-                      : 'w-0 bg-transparent group-hover:w-1.5 group-hover:bg-outline'
+          <nav aria-label="Primary navigation" className="remed-nav-links">
+            {links.map((link) => {
+              const isActive = active === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`remed-nav-link ${
+                    isActive ? 'bg-surface-variant font-semibold text-ink' : ''
                   }`}
-                  aria-hidden="true"
-                />
-                {link.label}
-              </a>
-            );
-          })}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'bg-primary'
+                        : 'w-0 bg-transparent group-hover:w-1.5 group-hover:bg-outline'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="remed-nav-block remed-nav-actions">
           <button
             type="button"
             onClick={onToggleTheme}
-            className="btn btn-ghost btn-icon btn-sm"
+            className="remed-nav-icon"
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -178,11 +174,13 @@ export default function Navbar({
           <button
             type="button"
             onClick={onToggleHighContrast}
-            className={`btn btn-icon btn-sm hidden sm:inline-flex ${
-              highContrast ? 'btn-secondary' : 'btn-ghost'
+            className={`remed-nav-icon remed-nav-contrast ${
+              highContrast ? 'is-active' : ''
             }`}
             aria-label={
-              highContrast ? 'Disable high contrast mode' : 'Enable high contrast mode'
+              highContrast
+                ? 'Disable high contrast mode'
+                : 'Enable high contrast mode'
             }
             aria-pressed={highContrast}
             title="High contrast"
@@ -191,19 +189,31 @@ export default function Navbar({
           </button>
 
           <a
+            href={SUBSCRIBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="remed-nav-login"
+            aria-label="Subscribe to REMED release updates"
+          >
+            <BellIcon className="h-4 w-4" />
+            Subscribe
+          </a>
+
+          <a
             href={APK_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary btn-sm hidden sm:inline-flex"
+            className="remed-nav-cta"
+            aria-label="Download REMED APK"
           >
             <DownloadIcon className="h-4 w-4" />
-            Download APK
+            <span className="hidden sm:inline">Download APK</span>
           </a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="btn btn-ghost btn-icon btn-sm lg:hidden"
+            className="remed-nav-icon lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -215,14 +225,7 @@ export default function Navbar({
             )}
           </button>
         </div>
-
-        <div className="nav-progress" aria-hidden="true">
-          <div
-            className="nav-progress-bar"
-            style={{ '--progress': `${progress}%` }}
-          />
-        </div>
-      </nav>
+      </header>
 
       {menuOpen ? (
         <>
@@ -230,12 +233,14 @@ export default function Navbar({
             type="button"
             aria-label="Close menu"
             onClick={closeMenu}
-            className="fixed inset-0 -z-10 cursor-default bg-ink/25 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-0 z-40 cursor-default bg-ink/25 backdrop-blur-[2px] lg:hidden"
           />
 
           <div
             id="mobile-navigation"
-            className="nav-shell mobile-menu-enter mx-auto mt-2 max-w-7xl rounded-[26px] p-3 lg:hidden"
+            className={`remed-nav-mobile nav-shell lg:hidden ${
+              hasPromo && !scrolled ? 'with-promo' : ''
+            }`}
           >
             <div className="flex flex-col">
               {links.map((link) => (
@@ -243,7 +248,7 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={closeMenu}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
                     active === link.href
                       ? 'bg-surface-variant text-ink'
                       : 'text-muted hover:bg-surface-variant hover:text-ink'
@@ -266,7 +271,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
+                className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
               >
                 <span className="inline-flex items-center gap-2.5">
                   {isDark ? (
@@ -284,7 +289,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onToggleHighContrast}
-                className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
+                className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <AccessibilityIcon className="h-4 w-4" />
@@ -298,19 +303,32 @@ export default function Navbar({
               </button>
             </div>
 
-            <a
-              href={APK_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="btn btn-primary mt-2 w-full"
-            >
-              <DownloadIcon className="h-4 w-4" />
-              Download APK
-            </a>
+            <div className="mt-2 grid gap-2">
+              <a
+                href={APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="btn btn-primary w-full"
+              >
+                <DownloadIcon className="h-4 w-4" />
+                Download APK
+              </a>
+              <a
+                href={SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="btn btn-secondary w-full"
+                aria-label="Subscribe to REMED release updates"
+              >
+                <BellIcon className="h-4 w-4" />
+                Subscribe
+              </a>
+            </div>
           </div>
         </>
       ) : null}
-    </header>
+    </>
   );
 }
