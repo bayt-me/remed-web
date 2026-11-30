@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { APK_DOWNLOAD_URL } from '../constants';
+import { APK_DOWNLOAD_URL, SUBSCRIBE_URL } from '../constants';
 import Logo from './Logo';
 import {
   AccessibilityIcon,
+  ArrowRightIcon,
+  BellIcon,
   CloseIcon,
   DownloadIcon,
   MenuIcon,
@@ -19,6 +21,7 @@ const links = [
 ];
 
 export default function Navbar({
+  hasPromo,
   theme,
   onToggleTheme,
   highContrast,
@@ -29,7 +32,7 @@ export default function Navbar({
   const isDark = theme === 'dark';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -46,38 +49,31 @@ export default function Navbar({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <nav
-        aria-label="Primary navigation"
-        className={`nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-[26px] px-2.5 transition-all duration-300 sm:px-4 ${
-          scrolled ? 'h-14' : 'h-16'
+    <>
+      <header
+        className={`remed-nav ${scrolled ? 'is-scrolled' : ''} ${
+          hasPromo ? 'has-promo' : ''
         }`}
       >
-        <a
-          href="#top"
-          className="rounded-full p-1 transition-transform duration-300 hover:scale-[1.02]"
-          aria-label="REMED home"
-        >
-          <Logo markClassName="h-8 w-8" />
-        </a>
+        <div className="remed-nav-block remed-nav-left">
+          <a href="#top" className="remed-nav-logo" aria-label="REMED home">
+            <Logo markClassName="h-8 w-8" />
+          </a>
 
-        <div className="hidden items-center gap-0.5 lg:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3 py-2 text-[0.8125rem] font-semibold text-muted transition-colors hover:bg-surface-variant hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
+          <nav aria-label="Primary navigation" className="remed-nav-links">
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="remed-nav-link">
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="remed-nav-block remed-nav-actions">
           <button
             type="button"
             onClick={onToggleTheme}
-            className="btn btn-ghost btn-icon btn-sm"
+            className="remed-nav-icon"
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -91,11 +87,13 @@ export default function Navbar({
           <button
             type="button"
             onClick={onToggleHighContrast}
-            className={`btn btn-icon btn-sm hidden sm:inline-flex ${
-              highContrast ? 'btn-secondary' : 'btn-ghost'
+            className={`remed-nav-icon remed-nav-contrast ${
+              highContrast ? 'is-active' : ''
             }`}
             aria-label={
-              highContrast ? 'Disable high contrast mode' : 'Enable high contrast mode'
+              highContrast
+                ? 'Disable high contrast mode'
+                : 'Enable high contrast mode'
             }
             aria-pressed={highContrast}
             title="High contrast"
@@ -104,19 +102,31 @@ export default function Navbar({
           </button>
 
           <a
+            href={SUBSCRIBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="remed-nav-login"
+            aria-label="Subscribe to REMED release updates"
+          >
+            <BellIcon className="h-4 w-4" />
+            Subscribe
+          </a>
+
+          <a
             href={APK_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary btn-sm hidden sm:inline-flex"
+            className="remed-nav-cta"
+            aria-label="Sign up for REMED"
           >
-            <DownloadIcon className="h-4 w-4" />
-            Download APK
+            <ArrowRightIcon className="h-4 w-4" />
+            <span className="hidden sm:inline">Sign up</span>
           </a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="btn btn-ghost btn-icon btn-sm lg:hidden"
+            className="remed-nav-icon lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -128,12 +138,14 @@ export default function Navbar({
             )}
           </button>
         </div>
-      </nav>
+      </header>
 
       {menuOpen ? (
         <div
           id="mobile-navigation"
-          className="nav-shell mx-auto mt-2 max-w-7xl rounded-[26px] p-3 lg:hidden"
+          className={`remed-nav-mobile nav-shell lg:hidden ${
+            hasPromo && !scrolled ? 'with-promo' : ''
+          }`}
         >
           <div className="flex flex-col">
             {links.map((link) => (
@@ -141,7 +153,7 @@ export default function Navbar({
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="rounded-2xl px-4 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-variant hover:text-ink"
+                className="rounded-xl px-4 py-3 text-sm font-semibold text-muted transition-colors hover:bg-surface-variant hover:text-ink"
               >
                 {link.label}
               </a>
@@ -154,7 +166,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
+              className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
             >
               <span className="inline-flex items-center gap-2.5">
                 {isDark ? (
@@ -172,7 +184,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onToggleHighContrast}
-              className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
+              className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-variant"
             >
               <span className="inline-flex items-center gap-2.5">
                 <AccessibilityIcon className="h-4 w-4" />
@@ -186,18 +198,31 @@ export default function Navbar({
             </button>
           </div>
 
-          <a
-            href={APK_DOWNLOAD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMenu}
-            className="btn btn-primary mt-2 w-full"
-          >
-            <DownloadIcon className="h-4 w-4" />
-            Download APK
-          </a>
+          <div className="mt-2 grid gap-2">
+            <a
+              href={APK_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="btn btn-primary w-full"
+            >
+              <DownloadIcon className="h-4 w-4" />
+              Download APK
+            </a>
+            <a
+              href={SUBSCRIBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="btn btn-secondary w-full"
+              aria-label="Subscribe to REMED release updates"
+            >
+              <BellIcon className="h-4 w-4" />
+              Subscribe
+            </a>
+          </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }

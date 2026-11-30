@@ -1,10 +1,8 @@
 import { APK_DOWNLOAD_URL } from '../constants';
 import PhonePreview from './PhonePreview';
-import StatusPill from './StatusPill';
 import {
   ArrowDownIcon,
   CheckIcon,
-  CpuIcon,
   DownloadIcon,
   ShieldIcon,
 } from './icons';
@@ -42,7 +40,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40"
+      className="relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-36"
     >
       <div className="absolute inset-0 -z-20 bg-hero-wash" aria-hidden="true" />
       <div
@@ -69,21 +67,8 @@ export default function Hero() {
       <div className="container-page">
         <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-8 xl:gap-16">
           <div>
-            <div
-              className="hero-enter"
-              style={{ animationDelay: '0ms' }}
-            >
-              <StatusPill
-                tone="teal"
-                pulse
-                icon={<CpuIcon className="h-3.5 w-3.5" />}
-              >
-                100% offline · On-device clinical engine
-              </StatusPill>
-            </div>
-
             <h1
-              className="hero-enter mt-5 text-[clamp(2.6rem,4.2vw+0.4rem,4rem)] font-extrabold leading-[0.99] tracking-[-0.05em] text-ink"
+              className="hero-enter text-[clamp(2.6rem,4.2vw+0.4rem,4rem)] font-extrabold leading-[0.99] tracking-[-0.05em] text-ink"
               style={{ animationDelay: '70ms' }}
             >
               Never miss a dose.
@@ -154,7 +139,7 @@ export default function Hero() {
           </div>
 
           <div
-            className="hero-enter relative"
+            className="hero-enter relative mx-auto w-fit max-w-full"
             style={{ animationDelay: '180ms' }}
           >
             <div
@@ -166,37 +151,39 @@ export default function Hero() {
               aria-hidden="true"
             />
 
-            <PhonePreview />
+            <div className="relative w-[340px] [zoom:0.75] sm:w-[360px] lg:[zoom:0.56] xl:[zoom:0.6] 2xl:[zoom:0.62]">
+              <PhonePreview />
 
-            <div className="animate-float pointer-events-none absolute -left-2 top-20 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 shadow-card sm:flex lg:-left-8">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-container text-success">
-                <CheckIcon className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-[11px] font-bold text-ink">
-                  Dose logged
+              <div className="animate-float pointer-events-none absolute -left-[175px] top-20 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 shadow-card sm:flex">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-container text-success">
+                  <CheckIcon className="h-4 w-4" />
                 </span>
-                <span className="block text-[10px] text-muted">
-                  +1 to a 14-day streak
+                <span>
+                  <span className="block text-[11px] font-bold text-ink">
+                    Dose logged
+                  </span>
+                  <span className="block text-[10px] text-muted">
+                    +1 to a 14-day streak
+                  </span>
                 </span>
-              </span>
-            </div>
+              </div>
 
-            <div
-              className="animate-float-slow pointer-events-none absolute -right-2 bottom-28 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 shadow-card sm:flex lg:-right-7"
-              style={{ animationDelay: '1.2s' }}
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-primary">
-                <ShieldIcon className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-[11px] font-bold text-ink">
-                  No interactions
+              <div
+                className="animate-float-slow pointer-events-none absolute -right-[124px] bottom-28 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 shadow-card sm:flex"
+                style={{ animationDelay: '1.2s' }}
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-primary">
+                  <ShieldIcon className="h-4 w-4" />
                 </span>
-                <span className="block text-[10px] text-muted">
-                  Checked on-device
+                <span>
+                  <span className="block text-[11px] font-bold text-ink">
+                    No interactions
+                  </span>
+                  <span className="block text-[10px] text-muted">
+                    Checked on-device
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
           </div>
         </div>
