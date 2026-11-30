@@ -4,6 +4,7 @@ import SectionHeading from './SectionHeading';
 import StatusPill, { PulseDot } from './StatusPill';
 import fakePrescription from '../assets/fake-prescription.jpg';
 import {
+  ArrowRightIcon,
   AssistantIcon,
   BellIcon,
   CheckIcon,
@@ -320,11 +321,20 @@ export default function AppMoments() {
     tabs?.[nextIndex]?.focus();
   };
 
+  const step = (delta) => {
+    const nextIndex = (activeIndex + delta + moments.length) % moments.length;
+    setActive(moments[nextIndex].id);
+  };
+
   return (
     <section
       id="moments"
       className="section relative overflow-hidden border-y border-hairline bg-surface"
     >
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-dots opacity-35"
+        aria-hidden="true"
+      />
       <div
         className="decorative-glow pointer-events-none absolute -right-32 top-16 h-[28rem] w-[28rem] rounded-full opacity-50 blur-3xl"
         style={{
@@ -346,7 +356,7 @@ export default function AppMoments() {
           <div
             role="tablist"
             aria-label="App moments"
-            className="mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-hairline bg-surface p-1 shadow-card"
+            className="moment-tabs mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full border border-hairline bg-surface p-1 shadow-card"
           >
             {moments.map((moment, index) => {
               const MomentIcon = moment.icon;
@@ -362,9 +372,9 @@ export default function AppMoments() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(moment.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition-colors ${
+                  className={`moment-tab inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold transition-all duration-300 ${
                     selected
-                      ? 'bg-primary-container text-on-primary-container'
+                      ? 'bg-hero text-white shadow-[0_8px_18px_-8px_rgba(0,102,139,0.7)]'
                       : 'text-muted hover:bg-surface-variant hover:text-ink'
                   }`}
                 >
@@ -380,7 +390,7 @@ export default function AppMoments() {
           id="moment-panel"
           role="tabpanel"
           aria-labelledby={`moment-tab-${activeMoment.id}`}
-          className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_0.86fr] lg:gap-16"
+          className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16"
         >
           <div key={`copy-${activeMoment.id}`} className="animate-fade-up">
             <StatusPill
@@ -399,7 +409,7 @@ export default function AppMoments() {
             <ul className="mt-6 space-y-3">
               {activeMoment.points.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-container text-success">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-container text-success ring-1 ring-inset ring-success/15">
                     <CheckIcon className="h-3 w-3" />
                   </span>
                   <span className="text-sm leading-relaxed text-muted">
@@ -409,7 +419,39 @@ export default function AppMoments() {
               ))}
             </ul>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => step(-1)}
+                  className="btn btn-ghost btn-icon btn-sm"
+                  aria-label="Previous app moment"
+                >
+                  <ArrowRightIcon className="h-4 w-4 rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => step(1)}
+                  className="btn btn-ghost btn-icon btn-sm"
+                  aria-label="Next app moment"
+                >
+                  <ArrowRightIcon className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2" aria-hidden="true">
+                {moments.map((moment, index) => (
+                  <span
+                    key={moment.id}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      index === activeIndex
+                        ? 'w-7 bg-primary'
+                        : 'w-1.5 bg-outline/70'
+                    }`}
+                  />
+                ))}
+              </div>
+
               <span className="text-xs font-semibold text-hint">
                 Step {activeIndex + 1} of {moments.length}
               </span>
@@ -418,10 +460,21 @@ export default function AppMoments() {
 
           <div
             key={`mockup-${activeMoment.id}`}
-            className="animate-fade-up mx-auto w-full max-w-[360px]"
+            className="moment-stage animate-fade-up relative mx-auto w-full max-w-[400px]"
             style={{ animationDelay: '60ms' }}
             aria-hidden="true"
           >
+            <div
+              className="decorative-glow pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, color-mix(in srgb, var(--remed-primary) 18%, transparent) 0%, transparent 70%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[21rem] w-[21rem] -translate-x-1/2 -translate-y-1/2 rounded-[3rem] border border-primary/10"
+              aria-hidden="true"
+            />
             <ActiveMockup />
           </div>
         </div>

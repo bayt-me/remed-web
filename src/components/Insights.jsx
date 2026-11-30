@@ -115,6 +115,8 @@ function AdherenceRing({ value = 92, size = 156, stroke = 13 }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
+          className="ring-progress"
+          style={{ '--ring-circumference': circumference }}
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center text-white">
@@ -163,7 +165,7 @@ function WeekDot({ day }) {
 
 export default function Insights() {
   return (
-    <section id="insights" className="section">
+    <section id="insights" className="section relative overflow-hidden">
       <div className="container-page">
         <div className="grid items-center gap-12 lg:grid-cols-[0.94fr_1.06fr] lg:gap-16">
           <div>
@@ -286,7 +288,7 @@ export default function Insights() {
                   {adherenceDays.map((status, index) => (
                     <span
                       key={`${status}-${index}`}
-                      className={`aspect-square rounded-[5px] ${cellClass[status]}`}
+                      className={`aspect-square rounded-[6px] transition-transform duration-200 hover:scale-110 ${cellClass[status]}`}
                       title={`Day ${index + 1}: ${status}`}
                     />
                   ))}

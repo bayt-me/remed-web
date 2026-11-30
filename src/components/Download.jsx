@@ -35,13 +35,26 @@ export default function Download() {
   return (
     <section id="download" className="section">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-[32px] bg-hero p-6 text-white shadow-phone sm:p-9 lg:p-12">
+        <div className="relative overflow-hidden rounded-[32px] bg-hero p-6 text-white shadow-phone ring-1 ring-white/10 sm:p-9 lg:p-12">
           <div
             className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/10"
             aria-hidden="true"
           />
           <div
             className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-mint/10"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+              backgroundSize: '42px 42px',
+              maskImage:
+                'radial-gradient(ellipse 70% 60% at 20% 20%, black, transparent 75%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 70% 60% at 20% 20%, black, transparent 75%)',
+            }}
             aria-hidden="true"
           />
           <LogoMark
@@ -62,7 +75,9 @@ export default function Download() {
               <h2 className="mt-5 text-[clamp(2rem,3.4vw+0.7rem,3.15rem)] font-extrabold leading-[1.02] tracking-[-0.045em]">
                 Put REMED on the phone
                 <br />
-                you already carry.
+                <span className="font-display text-[1.06em] font-normal italic tracking-[-0.02em]">
+                  you already carry.
+                </span>
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
@@ -126,7 +141,7 @@ export default function Download() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[320px]">
+            <div className="download-install-card relative mx-auto w-full max-w-[320px]">
               <div className="rounded-[28px] border border-white/20 bg-white/10 p-4 backdrop-blur">
                 <div className="rounded-[22px] bg-white p-4 text-center">
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#00668B]">

@@ -3,9 +3,9 @@ import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import StatusPill from './StatusPill';
 import {
-  ArrowUpRightIcon,
   AssistantIcon,
   BellIcon,
+  CheckIcon,
   HeartPulseIcon,
   MicIcon,
   ScanIcon,
@@ -24,6 +24,7 @@ const features = [
     category: 'reminders',
     icon: BellIcon,
     tone: 'tone-coral',
+    accent: 'var(--remed-coral)',
     label: 'Reminders',
     pillTone: 'warning',
     title: 'Alarms that cut through',
@@ -35,6 +36,7 @@ const features = [
     category: 'safety',
     icon: ShieldIcon,
     tone: 'tone-teal',
+    accent: 'var(--remed-primary)',
     label: 'Safety',
     pillTone: 'teal',
     title: 'Offline drug safety checks',
@@ -46,6 +48,7 @@ const features = [
     category: 'access',
     icon: ScanIcon,
     tone: 'tone-indigo',
+    accent: 'var(--remed-indigo)',
     label: 'Scan',
     pillTone: 'info',
     title: 'Prescription label OCR',
@@ -57,6 +60,7 @@ const features = [
     category: 'access',
     icon: MicIcon,
     tone: 'tone-emerald',
+    accent: 'var(--remed-emerald)',
     label: 'Voice',
     pillTone: 'success',
     title: 'Bilingual voice input',
@@ -68,6 +72,7 @@ const features = [
     category: 'safety',
     icon: AssistantIcon,
     tone: 'tone-sky',
+    accent: 'var(--remed-sky)',
     label: 'Assistant',
     pillTone: 'info',
     title: 'A calm medication assistant',
@@ -79,6 +84,7 @@ const features = [
     category: 'reminders',
     icon: HeartPulseIcon,
     tone: 'tone-amber',
+    accent: 'var(--remed-warning)',
     label: 'Conditions',
     pillTone: 'warning',
     title: 'Condition-aware prompts',
@@ -105,8 +111,13 @@ export default function Features() {
       ? features
       : features.filter((feature) => feature.category === filter);
 
+  const countFor = (value) =>
+    value === 'all'
+      ? features.length
+      : features.filter((feature) => feature.category === value).length;
+
   return (
-    <section id="features" className="section">
+    <section id="features" className="section relative">
       <div className="container-page">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.62fr] lg:items-end">
           <SectionHeading
@@ -143,6 +154,15 @@ export default function Features() {
                   className={`chip ${active ? 'chip-active' : ''}`}
                 >
                   {item.label}
+                  <span
+                    className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-extrabold ${
+                      active
+                        ? 'bg-primary text-white'
+                        : 'bg-surface-variant text-hint'
+                    }`}
+                  >
+                    {countFor(item.value)}
+                  </span>
                 </button>
               );
             })}
@@ -152,12 +172,19 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          key={filter}
+          className="feature-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          aria-live="polite"
+        >
           {visible.map((feature, index) => {
             const FeatureIcon = feature.icon;
             return (
               <Reveal key={feature.title} delay={index * 55}>
-                <article className="card card-hover group flex h-full flex-col p-6">
+                <article
+                  className="card card-hover feature-card group flex h-full flex-col p-6"
+                  style={{ '--feature-accent': feature.accent }}
+                >
                   <div className="flex items-start justify-between gap-3">
                     <span className={`icon-badge ${feature.tone}`}>
                       <FeatureIcon className="h-5 w-5" />
@@ -174,11 +201,15 @@ export default function Features() {
                     {feature.description}
                   </p>
 
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4">
+                  <div className="mt-auto flex items-center gap-2 border-t border-hairline pt-4">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ background: feature.accent }}
+                      aria-hidden="true"
+                    />
                     <span className="text-[10px] font-bold uppercase tracking-[0.11em] text-hint">
                       {feature.meta}
                     </span>
-                    <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-hint transition-colors group-hover:text-primary" />
                   </div>
                 </article>
               </Reveal>
@@ -191,7 +222,11 @@ export default function Features() {
             Also included
           </span>
           {alsoIncluded.map((item) => (
-            <span key={item} className="pill pill-neutral">
+            <span
+              key={item}
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface-variant/60 px-2.5 py-1 text-[11px] font-semibold text-muted"
+            >
+              <CheckIcon className="h-3 w-3 text-success" />
               {item}
             </span>
           ))}

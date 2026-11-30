@@ -90,6 +90,8 @@ function AppAdherenceRing({ value = 92, size = 96, stroke = 9 }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
+          className="ring-progress"
+          style={{ '--ring-circumference': circumference }}
         />
       </svg>
       <span className="absolute inset-0 flex items-center justify-center text-2xl font-extrabold text-white">
@@ -161,7 +163,7 @@ function PhoneStatusBar() {
 export default function PhonePreview() {
   return (
     <div
-      className="relative mx-auto w-full"
+      className="relative mx-auto w-full max-w-[360px] sm:max-w-[380px] lg:max-w-[400px]"
       role="img"
       aria-label="Preview of the REMED Android app showing 7-day adherence, the next dose, and today's medication list."
     >
