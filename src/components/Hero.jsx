@@ -1,10 +1,8 @@
 import { APK_DOWNLOAD_URL } from '../constants';
 import PhonePreview from './PhonePreview';
-import StatusPill from './StatusPill';
 import {
   ArrowDownIcon,
   CheckIcon,
-  CpuIcon,
   DownloadIcon,
   ShieldIcon,
 } from './icons';
@@ -69,19 +67,9 @@ export default function Hero() {
       <div className="container-page">
         <div className="grid items-center gap-14 lg:grid-cols-[1.03fr_0.97fr] lg:gap-6 xl:gap-12">
           <div className="relative z-10">
-            <div className="hero-enter" style={{ animationDelay: '0ms' }}>
-              <StatusPill
-                tone="teal"
-                pulse
-                icon={<CpuIcon className="h-3.5 w-3.5" />}
-              >
-                100% offline · On-device clinical engine
-              </StatusPill>
-            </div>
-
             <h1
-              className="hero-enter mt-6 text-[clamp(2.85rem,4.5vw+0.5rem,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.055em] text-ink"
-              style={{ animationDelay: '70ms' }}
+              className="hero-enter text-[clamp(2.85rem,4.5vw+0.5rem,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.055em] text-ink"
+              style={{ animationDelay: '0ms' }}
             >
               Never miss a dose.
               <br />
