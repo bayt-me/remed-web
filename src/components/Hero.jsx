@@ -1,10 +1,8 @@
 import { APK_DOWNLOAD_URL } from '../constants';
 import PhonePreview from './PhonePreview';
-import StatusPill from './StatusPill';
 import {
   ArrowDownIcon,
   CheckIcon,
-  CpuIcon,
   DownloadIcon,
   ShieldIcon,
 } from './icons';
@@ -69,19 +67,9 @@ export default function Hero() {
       <div className="container-page">
         <div className="grid items-center gap-14 lg:grid-cols-[1.03fr_0.97fr] lg:gap-6 xl:gap-12">
           <div className="relative z-10">
-            <div className="hero-enter" style={{ animationDelay: '0ms' }}>
-              <StatusPill
-                tone="teal"
-                pulse
-                icon={<CpuIcon className="h-3.5 w-3.5" />}
-              >
-                100% offline · On-device clinical engine
-              </StatusPill>
-            </div>
-
             <h1
-              className="hero-enter mt-6 text-[clamp(2.85rem,4.5vw+0.5rem,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.055em] text-ink"
-              style={{ animationDelay: '70ms' }}
+              className="hero-enter text-[clamp(2.85rem,4.5vw+0.5rem,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.055em] text-ink"
+              style={{ animationDelay: '0ms' }}
             >
               Never miss a dose.
               <br />
@@ -99,55 +87,57 @@ export default function Hero() {
               and an on-device assistant — even when the signal drops.
             </p>
 
-            <div
-              className="hero-enter mt-8 flex flex-wrap items-center gap-3"
-              style={{ animationDelay: '210ms' }}
-            >
-              <a
-                href={APK_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-lg"
+            <div className="mt-8">
+              <div
+                className="hero-enter flex flex-wrap items-center gap-3"
+                style={{ animationDelay: '210ms' }}
               >
-                <DownloadIcon className="h-[18px] w-[18px]" />
-                Download for Android
-              </a>
-              <a href="#moments" className="btn btn-secondary btn-lg">
-                See the app tour
-                <ArrowDownIcon className="h-4 w-4" />
-              </a>
-            </div>
-
-            <ul
-              className="hero-enter mt-6 flex flex-wrap gap-x-5 gap-y-2"
-              style={{ animationDelay: '280ms' }}
-            >
-              {trustItems.map((item) => (
-                <li
-                  key={item}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted"
+                <a
+                  href={APK_DOWNLOAD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-lg"
                 >
-                  <CheckIcon className="h-3.5 w-3.5 text-success" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+                  <DownloadIcon className="h-[18px] w-[18px]" />
+                  Download for Android
+                </a>
+                <a href="#moments" className="btn btn-secondary btn-lg">
+                  See the app tour
+                  <ArrowDownIcon className="h-4 w-4" />
+                </a>
+              </div>
 
-            <div
-              className="hero-enter mt-8 flex max-w-lg items-start gap-3 rounded-2xl border border-hairline bg-surface/85 p-3.5 shadow-card backdrop-blur"
-              style={{ animationDelay: '340ms' }}
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary">
-                <ShieldIcon className="h-[18px] w-[18px]" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-ink">
-                  Advisory safety, never automatic changes.
-                </p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
-                  Every dose change and schedule edit needs your explicit
-                  confirmation.
-                </p>
+              <ul
+                className="hero-enter mt-5 flex flex-wrap gap-x-5 gap-y-2"
+                style={{ animationDelay: '280ms' }}
+              >
+                {trustItems.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted"
+                  >
+                    <CheckIcon className="h-3.5 w-3.5 text-success" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <div
+                className="hero-enter mt-6 flex max-w-lg items-start gap-3 rounded-2xl border border-hairline bg-surface/85 p-3.5 shadow-card backdrop-blur"
+                style={{ animationDelay: '340ms' }}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary">
+                  <ShieldIcon className="h-[18px] w-[18px]" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-ink">
+                    Advisory safety, never automatic changes.
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
+                    Every dose change and schedule edit needs your explicit
+                    confirmation.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -177,9 +167,6 @@ export default function Hero() {
             <PhonePreview />
 
             <div className="animate-float pointer-events-none absolute -left-3 top-24 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface/95 px-3 py-2.5 shadow-card backdrop-blur sm:flex lg:-left-7">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success-container text-success">
-                <CheckIcon className="h-4 w-4" />
-              </span>
               <span>
                 <span className="block text-[11px] font-bold text-ink">
                   Dose logged
@@ -194,9 +181,6 @@ export default function Hero() {
               className="animate-float-slow pointer-events-none absolute -right-3 bottom-28 hidden items-center gap-2.5 rounded-2xl border border-hairline bg-surface/95 px-3 py-2.5 shadow-card backdrop-blur sm:flex lg:-right-6"
               style={{ animationDelay: '1.2s' }}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-primary">
-                <ShieldIcon className="h-4 w-4" />
-              </span>
               <span>
                 <span className="block text-[11px] font-bold text-ink">
                   No interactions

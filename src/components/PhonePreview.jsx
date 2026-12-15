@@ -163,7 +163,8 @@ function PhoneStatusBar() {
 export default function PhonePreview() {
   return (
     <div
-      className="relative mx-auto w-full max-w-[360px] sm:max-w-[380px] lg:max-w-[400px]"
+      className="relative mx-auto w-full max-w-[360px] sm:max-w-[380px] lg:max-w-[400px] [zoom:0.75]"
+      style={{ zoom: 0.75 }}
       role="img"
       aria-label="Preview of the REMED Android app showing 7-day adherence, the next dose, and today's medication list."
     >
